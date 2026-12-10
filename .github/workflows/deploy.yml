@@ -1,0 +1,40 @@
+name: Publicar o mapa no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: quartz-community/action@v1
+        with:
+          directory: .   # o cofre do Obsidian e a raiz do repositorio
+          configuration: |
+            configuration:
+              pageTitle: Mapa teórico do chip microfluídico
+              locale: pt-BR
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
