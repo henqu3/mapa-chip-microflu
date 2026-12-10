@@ -31,8 +31,21 @@ jobs:
             plugins:
               - source: "@quartz-community/graph"
                 enabled: false
-              - source: github:henqu3/quartz-graph-cores   # grafo com cor por tema
+              - source: github:henqu3/quartz-graph-cores#cores-2   # grafo com cor por tema, como o do Obsidian
                 enabled: true
+                options:
+                  localGraph:
+                    showTags: false
+                    linkDistance: 45
+                    repelForce: 1
+                    fontSize: 0.5
+                  globalGraph:
+                    showTags: false
+                    linkDistance: 70
+                    repelForce: 1.2
+                    centerForce: 0.3
+                    fontSize: 0.5
+                    enableRadial: false
                 layout:
                   position: right
                   priority: 10
