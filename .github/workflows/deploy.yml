@@ -42,6 +42,7 @@ jobs:
                   globalGraph:
                     showTags: false
                     linkDistance: 110
+                    scale: 0.55
                     repelForce: 3
                     centerForce: 0.3
                     fontSize: 0.5
