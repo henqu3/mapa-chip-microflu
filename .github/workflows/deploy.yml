@@ -36,9 +36,9 @@ jobs:
                 options:
                   localGraph:
                     showTags: false
-                    linkDistance: 60
-                    repelForce: 2
-                    fontSize: 0.5
+                    linkDistance: 35
+                    repelForce: 0.6
+                    fontSize: 0.8
                   globalGraph:
                     showTags: false
                     linkDistance: 110
