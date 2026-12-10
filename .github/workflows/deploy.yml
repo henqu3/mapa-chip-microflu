@@ -28,6 +28,14 @@ jobs:
             configuration:
               pageTitle: Mapa teórico do chip microfluídico
               locale: pt-BR
+            plugins:
+              - source: "@quartz-community/graph"
+                enabled: false
+              - source: github:henqu3/quartz-graph-cores   # grafo com cor por tema
+                enabled: true
+                layout:
+                  position: right
+                  priority: 10
 
   deploy:
     needs: build
